@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#F4F4F1;--surface:#FFFFFF;--ink:#15171C;--muted:#5A5F6B;--line:#E3E4DE;--code:#F0F0EE;--primary:{{PRIMARY}};--soft:{{SOFT}}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--surface:#1A1D23;--ink:#ECEDEF;--muted:#A3A8B3;--line:#2B2F37;--code:#23272F;--soft:#3A1E1C}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'DM Sans',system-ui,sans-serif}
+header{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--primary);color:#fff;display:grid;place-items:center;font-style:normal}
+.brand small{font:500 12px 'DM Sans';color:var(--muted)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer;font:600 13px 'DM Sans'}
+nav.tabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+main{max-width:1320px;margin:0 auto;padding:24px 16px 80px}
+section.page{display:none}section.page.on{display:block}
+h1{font-family:'Space Grotesk',sans-serif;font-size:34px;letter-spacing:-.8px;margin:8px 0}
+h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin:30px 0 8px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:18px;margin:20px 0 8px}
+.lead{color:var(--muted);max-width:820px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{font-family:'Space Grotesk';font-size:30px;color:var(--primary);display:block}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;margin:8px 0 16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:12px}
+.note{border-left:4px solid #F5A524;background:var(--surface);padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+.verify{border-left-color:var(--primary)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--code);color:var(--muted);margin:0 4px 4px 0}
+.pill.ad{background:#FFF1C2;color:#6B4E00}
+/* screens */
+.scr-idx{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}
+.scr-idx a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--surface)}
+.screen{display:grid;grid-template-columns:410px minmax(0,1fr);gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0;scroll-margin-top:80px}
+.screen.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.screen{grid-template-columns:minmax(0,1fr)}}
+.phone{width:410px;max-width:100%;padding:10px;border-radius:44px;background:#0B0C0F;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.phone .host{width:390px;height:844px;border-radius:34px;overflow:hidden;background:#fff}
+.scaler{overflow:hidden;border-radius:16px;border:1px solid var(--line)}
+.scaler .host{transform-origin:0 0}
+.meta h3{margin-top:0}
+.meta p{color:var(--muted);margin:4px 0 10px}
+/* prototype */
+.proto{display:grid;grid-template-columns:260px 430px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1100px){.proto{grid-template-columns:minmax(0,1fr)}}
+.proto-list{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;max-height:880px;overflow:auto}
+.proto-list button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:7px 10px;border-radius:10px;font:500 13px 'DM Sans';cursor:pointer}
+.proto-list button.on{background:var(--soft);color:var(--primary);font-weight:700}
+.proto-bar{display:flex;gap:8px;margin-bottom:10px}
+.proto-bar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;font:600 13px 'DM Sans';cursor:pointer}
+input.filter{padding:9px 12px;border:1px solid var(--line);border-radius:12px;width:100%;max-width:380px;background:var(--surface);color:var(--ink);font:inherit}
+pre.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto}
+.kv{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre;background:var(--code);padding:14px;border-radius:12px;overflow:auto}
+
+/* full screen prototype */
+#protoPhone{transform-origin:center center}
+.proto-fs{position:fixed;inset:0;z-index:9999;background:#0B0C0F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;overflow:hidden}
+.proto-fs .proto-bar{margin:0}
+.proto-fs .phone{flex:none;box-shadow:none}
+</style>
+</head>
+<!--{{BODY}}-->
+<script id="folio-data" type="application/json">{{DATA}}</script>
+<script>
+/* ===================== mini Design-Component runtime ===================== */
+const DATA = JSON.parse(document.getElementById('folio-data').textContent);
+class DCLogic { constructor(props){ this.props = props || {}; this.state = {}; } setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); this.__render && this.__render(); } forceUpdate(){ this.__render && this.__render(); } }
+const COMP = {};
+function compClass(name){ if (!COMP[name]) COMP[name] = new Function('DCLogic', DATA.boards[name].js + '\n;return Component;')(DCLogic); return COMP[name]; }
+const TPL = {};
+function tpl(name){ if (!TPL[name]) { const t = document.createElement('template'); t.innerHTML = DATA.boards[name].html; TPL[name] = t.content; } return TPL[name]; }
+function lookup(path, scope){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false; if (/^-?\d+(\.\d+)?$/.test(path)) return +path; if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1); let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+function interp(str, scope){ const m = str.match(/^\s*\{\{([^}]+)\}\}\s*$/); if (m) return lookup(m[1], scope); return str.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = lookup(p, scope); return v == null ? '' : v; }); }
+const EVMAP = { onclick: 'click', oninput: 'input', onchange: 'input', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur' };
+function renderKids(src, scope, out, ctx){ for (const n of src.childNodes) renderNode(n, scope, out, ctx); }
+function renderNode(n, scope, out, ctx){
+  if (n.nodeType === 3) { out.appendChild(document.createTextNode(String(interp(n.nodeValue, scope) ?? ''))); return; }
+  if (n.nodeType !== 1) return;
+  const tag = n.localName;
+  if (tag === 'sc-for') { const list = interp(n.getAttribute('list') || '', scope) || []; const as = n.getAttribute('as') || 'item'; list.forEach((it, i) => { const s = Object.create(scope); s[as] = it; s.$index = i; renderKids(n, s, out, ctx); }); return; }
+  if (tag === 'sc-if') { if (interp(n.getAttribute('value') || '', scope)) renderKids(n, scope, out, ctx); return; }
+  if (tag === 'helmet' || tag === 'script') return;
+  const el = n.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(n.namespaceURI, n.localName) : document.createElement(tag);
+  let valueProp;
+  for (const a of n.attributes) {
+    const nm = a.name.toLowerCase();
+    if (nm.startsWith('hint-')) continue;
+    if (EVMAP[nm]) { const fn = interp(a.value, scope); if (typeof fn === 'function') el.addEventListener(EVMAP[nm], fn); continue; }
+    const v = interp(a.value, scope);
+    if (nm === 'value' && (tag === 'input' || tag === 'textarea')) { valueProp = v; continue; }
+    if (v === false || v == null) continue;
+    el.setAttribute(a.name, v === true ? '' : String(v));
+  }
+  if (tag === 'a') { const h = el.getAttribute('href') || ''; if (/\.dc\.html$/.test(h)) { const target = h.replace(/^.*\//, '').replace('.dc.html', ''); el.setAttribute('href', '#'); el.addEventListener('click', e => { e.preventDefault(); ctx.nav && ctx.nav(target); }); } else if (h && !h.startsWith('#')) el.setAttribute('target', '_blank'); }
+  renderKids(n, scope, el, ctx);
+  if (valueProp !== undefined) el.value = valueProp;
+  out.appendChild(el);
+}
+/* Motion: animation của artboard mặc định LUÔN chạy (prototype là tài liệu mô tả chuyển động),
+   không phụ thuộc thiết lập "reduce motion" của máy. Tắt bằng nút Motion trên thanh prototype. */
+const MOTION_OFF_CSS = '.scr *,.scr *::before,.scr *::after{animation:none!important;transition:none!important}';
+let MOTION = (() => { try { return localStorage.getItem('spec-motion') !== 'off'; } catch (e) { return true; } })();
+const MOTION_STYLES = [];
+function applyMotion(){
+  MOTION_STYLES.forEach(s => { if (s.isConnected) s.textContent = MOTION ? '' : MOTION_OFF_CSS; });
+  try { localStorage.setItem('spec-motion', MOTION ? 'on' : 'off'); } catch (e) {}
+}
+function mount(name, host, nav){
+  const b = DATA.boards[name];
+  host.innerHTML = '';
+  const root = host.attachShadow ? (host.shadowRoot || host.attachShadow({ mode: 'open' })) : host;
+  root.innerHTML = '';
+  const style = document.createElement('style');
+  style.textContent = ':host{display:block;width:' + b.w + 'px;height:' + b.h + 'px;overflow:hidden;position:relative}' + b.css.replace(/\bbody\{margin:0\}/, '');
+  root.appendChild(style);
+  const mo = document.createElement('style'); mo.textContent = MOTION ? '' : MOTION_OFF_CSS;
+  root.appendChild(mo); MOTION_STYLES.push(mo);
+  const box = document.createElement('div'); root.appendChild(box);
+  const C = compClass(name); const comp = new C({});
+  const ctx = { nav };
+  comp.__render = () => {
+    const act = root.activeElement; let idx = -1, sel = null;
+    if (act) { idx = [...box.querySelectorAll('*')].indexOf(act); try { sel = [act.selectionStart, act.selectionEnd]; } catch (e) {} }
+    const vals = comp.renderVals() || {};
+    const frag = document.createDocumentFragment(); renderKids(tpl(name), vals, frag, ctx);
+    box.replaceChildren(frag);
+    if (idx >= 0) { const el = box.querySelectorAll('*')[idx]; if (el && el.focus) { el.focus(); if (sel && sel[0] != null) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+  };
+  comp.__render();
+  comp.componentDidMount && comp.componentDidMount();
+  host.__comp = comp;
+  return comp;
+}
+function unmount(host){ const c = host.__comp; if (c && c.componentWillUnmount) c.componentWillUnmount(); host.__comp = null; }
+
+/* ===================== page wiring ===================== */
+const $ = s => document.querySelector(s);
+const label = n => (DATA.boards[n] || {}).title || n;
+let mmdDone = false;
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.p));
+function showTab(p){
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.p === p));
+  document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === p));
+  if (p === 'flow' && !mmdDone) { mmdDone = true; mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { useMaxWidth: true } }); setTimeout(async () => { try { const r = await mermaid.render('flowSvg', $('#flowSrc').textContent.trim()); $('#flowMmd').innerHTML = r.svg; } catch (e) { $('#flowMmd').textContent = 'Mermaid error: ' + e.message; } }, 40); }
+  setTimeout(fitAll, 0);
+  if (typeof armAuto === 'function') { p === 'proto' ? armAuto(cur) : clearAuto(); }   // không chạy hẹn giờ khi rời tab Prototype
+  try { localStorage.setItem((DATA.key || 'clone-spec-tab'), p); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+function scaled(name, container, nav){
+  const b = DATA.boards[name];
+  const wrap = document.createElement('div'); wrap.className = 'scaler';
+  const host = document.createElement('div'); host.className = 'host';
+  wrap.appendChild(host); container.appendChild(wrap);
+  mount(name, host, nav);
+  wrap.__fit = () => { const s = Math.min(1, wrap.clientWidth / b.w || 1); host.style.transform = 'scale(' + s + ')'; wrap.style.height = (b.h * s) + 'px'; };
+  return wrap;
+}
+function fitAll(){ document.querySelectorAll('.scaler').forEach(w => w.__fit && w.__fit()); }
+window.addEventListener('resize', fitAll);
+
+/* KPIs */
+const screens = DATA.order.filter(n => n !== 'DesignSystem' && n !== 'Ads');
+const allEv = []; screens.forEach(n => (DATA.events[n] || []).forEach(e => allEv.push([n, ...e])));
+const uniq = new Set(allEv.map(r => r[1]));
+const adKeys = new Set(); Object.values(DATA.boards).forEach(b => (b.html.match(/(native|banner|open|full|reward)_[a-z0-9_]+/g) || []).forEach(k => adKeys.add(k)));
+$('#kpis').innerHTML = [[screens.length, 'artboard màn hình'], [allEv.length, 'điểm event'], [uniq.size, 'event duy nhất'], [adKeys.size, 'khoá ad xuất hiện trên UI'], ...(DATA.kpis || [])].map(k => `<div class="card kpi"><b>${k[0]}</b>${k[1]}</div>`).join('');
+
+/* Screens */
+$('#scrIdx').innerHTML = screens.map(n => `<a href="#s-${n}">${label(n)}</a>`).join('');
+const list = $('#scrList');
+screens.forEach(n => {
+  const b = DATA.boards[n]; const wide = b.w > 400;
+  const sec = document.createElement('div'); sec.className = 'screen' + (wide ? ' wide' : ''); sec.id = 's-' + n;
+  const vis = document.createElement('div');
+  const goto = t => { const el = document.getElementById('s-' + t); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
+  if (wide) scaled(n, vis, goto); else { const ph = document.createElement('div'); ph.className = 'phone'; const host = document.createElement('div'); host.className = 'host'; ph.appendChild(host); vis.appendChild(ph); mount(n, host, goto); }
+  const ads = [...new Set((b.html.match(/(native|banner|open|full|reward)_[a-z0-9_]+/g) || []))];
+  const ev = DATA.events[n] || [];
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.innerHTML = `<h3>${label(n)}</h3><p>${DATA.desc[n] || ''}</p><div>${ads.map(a => `<span class="pill ad">ad: ${a}</span>`).join('') || '<span class="pill">không ad</span>'}<span class="pill">${ev.length} event</span><span class="pill">${b.w}×${b.h}</span></div>` +
+    `<div class="tblwrap"><table><tr><th>Event</th><th>Trigger (UI)</th><th>Params</th><th>Kết quả / điều hướng</th></tr>${ev.map(e => `<tr><td><code>${e[0]}</code></td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join('')}</table></div>`;
+  if (wide) { sec.appendChild(meta); sec.appendChild(vis); } else { sec.appendChild(vis); sec.appendChild(meta); }
+  list.appendChild(sec);
+});
+
+/* Event catalog */
+$('#evCount').textContent = `${uniq.size} event duy nhất · ${allEv.length} điểm gắn trên ${screens.length} artboard. Sinh từ cùng nguồn với tab Màn hình — không lệch.`;
+const drawEv = f => { $('#evTable').innerHTML = '<tr><th>Màn</th><th>Event</th><th>Trigger</th><th>Params</th><th>Kết quả</th></tr>' + allEv.filter(r => !f || r.join(' ').toLowerCase().includes(f) || label(r[0]).toLowerCase().includes(f)).map(r => `<tr><td>${label(r[0])}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join(''); };
+drawEv(''); $('#evFilter').oninput = e => drawEv(e.target.value.toLowerCase());
+
+/* DS + Ads */
+scaled('DesignSystem', $('#dsHost'));
+scaled('Ads', $('#adsHost'));
+
+/* Prototype */
+const flowScreens = screens.filter(n => DATA.boards[n].w <= 400);
+const pHost = document.createElement('div'); pHost.className = 'host'; $('#protoPhone').appendChild(pHost);
+let hist = [], cur = null, autoT = null, autoTick = null;
+const AUTO = DATA.auto || {};
+let AUTOPLAY = (() => { try { return localStorage.getItem('spec-autoplay') !== 'off'; } catch (e) { return true; } })();
+function clearAuto(){ clearTimeout(autoT); clearInterval(autoTick); autoT = autoTick = null; const b = $('#pAutoNote'); if (b) b.textContent = ''; }
+function armAuto(n){
+  clearAuto();
+  const a = AUTO[n]; if (!a || !AUTOPLAY) return;
+  const [tgt, ms, why] = a, note = $('#pAutoNote'), t0 = Date.now();
+  const paint = () => { if (note) note.textContent = '⏱ ' + (why || 'tự chuyển') + ' → ' + label(tgt) + ' (' + Math.max(0, (ms - (Date.now() - t0)) / 1000).toFixed(1) + 's)'; };
+  paint(); autoTick = setInterval(paint, 100);
+  autoT = setTimeout(() => { clearAuto(); go(tgt); }, ms);
+}
+function go(n, push = true){
+  if (!DATA.boards[n] || DATA.boards[n].w > 400) { showTab('screens'); const el = document.getElementById('s-' + n); el && el.scrollIntoView(); return; }
+  if (push && cur) hist.push(cur);
+  unmount(pHost); cur = n; mount(n, pHost, t => go(t)); armAuto(n);
+  document.querySelectorAll('#protoList button').forEach(b => b.classList.toggle('on', b.dataset.n === n));
+  const ev = DATA.events[n] || [];
+  $('#protoInfo').innerHTML = `<h3 style="margin-top:0">${label(n)}</h3><p style="color:var(--muted)">${DATA.desc[n] || ''}</p><div class="tblwrap"><table><tr><th>Event</th><th>Kết quả</th></tr>${ev.map(e => `<tr><td><code>${e[0]}</code><br><small>${e[1]}</small></td><td>${e[3]}</td></tr>`).join('')}</table></div>`;
+}
+$('#protoList').innerHTML = flowScreens.map(n => `<button data-n="${n}">${label(n)}</button>`).join('');
+$('#protoList').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.n); };
+$('#pBack').onclick = () => { if (hist.length) go(hist.pop(), false); };
+$('#pRestart').onclick = () => { hist = []; go('Splash', false); };
+$('#pReplay').onclick = () => go(cur, false);
+go('Splash', false);
+
+/* Nút Animation + Tự chạy + dòng đếm ngược — tự chèn vào thanh prototype, không cần sửa sườn spec-body */
+(function(){
+  if (!$('#pReplay')) return;
+  const btn = document.createElement('button'); btn.id = 'pMotion'; btn.type = 'button';
+  btn.title = 'Bật/tắt animation của artboard (không phụ thuộc thiết lập reduce motion của máy)';
+  const sync = () => { btn.textContent = MOTION ? '🎬 Animation: bật' : '⏸ Animation: tắt'; };
+  btn.onclick = () => { MOTION = !MOTION; applyMotion(); sync(); };
+  sync(); $('#pReplay').insertAdjacentElement('afterend', btn);
+
+  const ap = document.createElement('button'); ap.id = 'pAuto'; ap.type = 'button';
+  ap.title = 'Tự chuyển màn ở các trạng thái có hẹn giờ: splash, loading, toast tự tắt…';
+  const syncA = () => { ap.textContent = AUTOPLAY ? '▶ Tự chạy: bật' : '⏸ Tự chạy: tắt'; };
+  ap.onclick = () => {
+    AUTOPLAY = !AUTOPLAY; try { localStorage.setItem('spec-autoplay', AUTOPLAY ? 'on' : 'off'); } catch (e) {}
+    syncA(); AUTOPLAY ? armAuto(cur) : clearAuto();
+  };
+  syncA(); btn.insertAdjacentElement('afterend', ap);
+
+  const note = document.createElement('span'); note.id = 'pAutoNote';
+  note.style.cssText = 'margin-left:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums';
+  ap.insertAdjacentElement('afterend', note);
+  armAuto(cur);
+})();
+
+
+/* Full screen prototype: nút ⛶, phím Esc thoát, ←/Backspace = Back; mở thẳng bằng index.html#run */
+(function(){
+  const ph = $('#protoPhone'), stage = ph.parentElement, bar = stage.querySelector('.proto-bar');
+  let btn = $('#pFull');
+  if (!btn) { btn = document.createElement('button'); btn.id = 'pFull'; bar.appendChild(btn); }
+  const isOn = () => stage.classList.contains('proto-fs');
+  function fit(){
+    if (!isOn()) { ph.style.transform = ''; return; }
+    const s = Math.min((innerHeight - bar.offsetHeight - 36) / ph.offsetHeight, (innerWidth - 24) / ph.offsetWidth);
+    ph.style.transform = 'scale(' + s + ')';
+  }
+  function set(on){
+    stage.classList.toggle('proto-fs', on);
+    btn.textContent = on ? '✕ Thoát full screen' : '⛶ Full screen';
+    document.body.style.overflow = on ? 'hidden' : '';
+    fit();
+  }
+  btn.onclick = () => {
+    const on = !isOn(); set(on);
+    try {
+      if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (e) {}
+  };
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isOn()) set(false); fit(); });
+  addEventListener('keydown', e => {
+    if (!isOn()) return;
+    if (e.key === 'Escape') set(false);
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); $('#pBack').click(); }
+  });
+  addEventListener('resize', fit);
+  set(false);
+  if (location.hash === '#run') { showTab('proto'); set(true); }
+})();
+
+try { const t = localStorage.getItem((DATA.key || 'clone-spec-tab')); if (t && document.getElementById(t)) showTab(t); } catch (e) {}
+setTimeout(fitAll, 50);
+</script>
+</body>
+</html>

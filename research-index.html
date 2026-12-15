@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Research Workspace — Đặc tả sản phẩm</title><style>
+.spec-section{margin:0 0 2.5rem}.spec-section h2{border-bottom:1px solid #334155;padding-bottom:.5rem}
+.spec-section h3{margin:1.5rem 0 .5rem;font-size:1rem;color:#cbd5e1}
+.section-note{color:#94a3b8;font-size:.9rem;margin:.25rem 0 1rem}
+.pending-block{border:1px dashed #6366f1;border-radius:10px;padding:1rem 1.25rem;background:rgba(99,102,241,.07)}
+.pending-tag{font-size:.72rem;letter-spacing:.08em;color:#818cf8;font-weight:700;margin-bottom:.5rem}
+.verify-block{border-left:3px solid #f59e0b;padding:.6rem .9rem;margin:.6rem 0;background:rgba(245,158,11,.08);border-radius:0 8px 8px 0}
+.muted{color:#94a3b8}.hidden{display:none}
+table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid rgba(148,163,184,.18);vertical-align:top}
+th{color:#94a3b8;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.mode-switch{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.mode-btn{display:inline-flex;align-items:center;white-space:nowrap;background:transparent;border:1px solid rgba(148,163,184,.3);color:#94a3b8;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-size:.9rem}
+.mode-btn.active{background:#6366f1;color:#fff;border-color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:2rem 1.25rem 5rem}
+.doc-head{margin-bottom:1.5rem}.doc-head h1{margin:0 0 .35rem}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.75rem;font-weight:600}
+.badge-amber{background:rgba(245,158,11,.18);color:#fbbf24}
+.badge-ok{background:rgba(16,185,129,.18);color:#34d399}
+.badge-off{background:rgba(148,163,184,.18);color:#94a3b8}
+body{background:#090d16;color:#f8fafc;font-family:Inter,system-ui,sans-serif;margin:0}
+code{background:rgba(148,163,184,.14);padding:.1rem .35rem;border-radius:4px;font-size:.86em;word-break:break-word}
+a{color:#818cf8}
+</style></head><body><div class="wrap">
+<div class="doc-head"><h1>App Research Workspace</h1>
+<p class="muted"><code>0 app</code> · — · sinh ngày 2026-12-15</p>
+<p class="muted">Mọi số liệu truy ngược được về một artifact trong bản build hoặc Remote Config production.
+Ô <span class="badge badge-amber">CẦN XÁC MINH</span> là vùng mù — không được đoán.</p>
+<nav class="mode-switch"><button class="mode-btn active" data-view="all">Tổng quan</button><button class="mode-btn" data-view="po">Product Owner</button><button class="mode-btn" data-view="dev">Developer</button><button class="mode-btn" data-view="tester">Tester QA</button></nav></div>
+<div class="view-container" id="view-all-container"><section id="sec-apps" class="spec-section"><h2>App đã research</h2><p class="section-note">Bấm tên app để mở spec 4 view.</p><p class="muted">Không có dữ liệu đọc được từ bản build.</p></section></div><div class="view-container hidden" id="view-po-container"><section id="sec-apps" class="spec-section"><h2>App đã research</h2><p class="section-note">Bấm tên app để mở spec 4 view.</p><p class="muted">Không có dữ liệu đọc được từ bản build.</p></section></div><div class="view-container hidden" id="view-dev-container"><section id="sec-apps" class="spec-section"><h2>App đã research</h2><p class="section-note">Bấm tên app để mở spec 4 view.</p><p class="muted">Không có dữ liệu đọc được từ bản build.</p></section></div><div class="view-container hidden" id="view-tester-container"><section id="sec-apps" class="spec-section"><h2>App đã research</h2><p class="section-note">Bấm tên app để mở spec 4 view.</p><p class="muted">Không có dữ liệu đọc được từ bản build.</p></section></div></div>
+<script>
+document.querySelectorAll('.mode-btn').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.mode-btn').forEach(function(x){x.classList.remove('active');});
+b.classList.add('active');var v=b.dataset.view;
+document.querySelectorAll('.view-container').forEach(function(c){
+c.classList.toggle('hidden',c.id!=='view-'+v+'-container');});window.scrollTo(0,0);});});
+</script></body></html>
+<!-- generated-by: specgen -->

@@ -1,0 +1,177 @@
+<body>
+<header>
+  <div class="brand"><i>S</i>Sticker Maker Clone <small>clone-of: sticker-maker-wastickers · UI · flow · events · ads · dev · v1.0 · 2026-10-18</small></div>
+  <nav class="tabs" id="tabs">
+    <button data-p="overview" class="on">Tổng quan</button>
+    <button data-p="proto">Prototype</button>
+    <button data-p="flow">Flow</button>
+    <button data-p="screens">Màn hình &amp; Event</button>
+    <button data-p="events">Event catalog</button>
+    <button data-p="ds">Design System</button>
+    <button data-p="ads">Ads</button>
+    <button data-p="dev">Dev handoff</button>
+  </nav>
+</header>
+<main>
+
+<section class="page on" id="overview">
+  <h1>Sticker Maker Clone — spec CLONE từ app mẫu</h1>
+  <p class="lead">Spec <b>CLONE</b> của app mình, clone từ research <code>apps/sticker-maker-wastickers</code> (crawl emulator, Remote Config production, Room DDL từ local data). Giữ nguyên <b>nghiệp vụ, luồng và kịch bản ad</b> của app mẫu; giao diện bám sát (primary <code>#0FA98A</code> lệch nhẹ từ <code>#12AD82</code>); Splash · Language · Intro · Paywall theo khuôn origami; thêm trang đánh giá. Mọi màn chạy trực tiếp từ bản thiết kế Claude Design (<a href="https://claude.ai/artifact/ANCTNg13VC7QMXKbmgXVST">canvas</a>) — tab <b>Prototype</b> bấm thử được.</p>
+  <div class="grid g4" id="kpis"></div>
+  <h2>Bảng khác biệt (clone-delta)</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Hạng mục</th><th>App mẫu</th><th>App mình</th><th>Lý do</th></tr>
+    <tr><td>Language</td><td>Danh sách ngôn ngữ + native</td><td>Khuôn origami: <b>System language luôn đầu tiên</b>, cờ tròn; vào màn hiện loading (đang tải native ad, chưa chọn ngôn ngữ) → chọn → Next → Intro</td><td>Đồng bộ khuôn origami</td></tr>
+    <tr><td>Intro</td><td>3 trang, native sát đáy</td><td>Hai khuôn: <b>có ad</b> (chấm trái + Next phải + native) và <b>không ad</b> (chấm giữa + CTA pill dưới cùng)</td><td>Premium / tắt ad không để khoảng trống</td></tr>
+    <tr><td>Trang đánh giá</td><td>Không có</td><td><b>MỚI</b> — trang 4: ảnh + tiêu đề về đánh giá + CTA dưới cùng → gọi In-App Review API → Paywall</td><td>Tăng rating sớm</td></tr>
+    <tr><td>Paywall</td><td>Paywall onboarding + splash-return</td><td>Khuôn origami; đáy trang: Auto Renewable · Cancel Anytime + disclaimer + Terms · Restore · Privacy</td><td>Chính sách Play về mô tả gói</td></tr>
+    <tr><td>Banner Home</td><td>Dưới bottom nav</td><td>Giữ nguyên — luôn dưới bottom nav</td><td>Không đổi</td></tr>
+    <tr><td>Phần còn lại</td><td colspan="2">Giống hệt app mẫu (tạo sticker, editor, bộ sưu tập, WhatsApp, Studio, Cài đặt)</td><td>Mặc định clone</td></tr>
+  </table></div>
+  <div class="note">⚖️ Chữ trong thiết kế là copy mới (tiếng Anh), không chép chuỗi/icon/ảnh của app mẫu; sticker minh hoạ là SVG tự vẽ. Khuôn origami là app của mình nên dùng lại. Vị trí ad ghi bằng <i>tên khoá Remote Config</i>; không có ad-unit ID.</div>
+</section>
+
+<section class="page" id="proto">
+  <h1>Prototype</h1>
+  <p class="lead">Bấm trực tiếp trên điện thoại như app thật: nút, tab, link giữa các màn đều chạy. Chọn màn bất kỳ ở danh sách bên trái để nhảy tới.</p>
+  <div class="proto">
+    <div class="proto-list" id="protoList"></div>
+    <div>
+      <div class="proto-bar"><button id="pBack">← Back</button><button id="pRestart">⟲ Từ Splash</button><button id="pReplay">▶ Chạy lại animation</button></div>
+      <div class="phone" id="protoPhone"></div>
+    </div>
+    <div class="card" id="protoInfo"></div>
+  </div>
+</section>
+
+<section class="page" id="flow">
+  <h1>Flow màn hình</h1>
+  <p class="lead">Mã màn khớp số artboard trên canvas (<code>03-design/frame-map.md</code>). Nhãn trên mũi tên = hành động; chú thích <code>ad:</code> = khoá Remote Config kế thừa từ app mẫu.</p>
+  <script type="text/plain" id="flowSrc">
+flowchart TD
+  S01["01 Splash<br/>ad: banner_splash → inter_start"] -->|lần đầu| S02["02 Language · loading ad<br/>ad: native_language"] --> S03["03 Language list"] --> S04["04 Selected"]
+  S01 -->|lần 2+| S16["16 Resume<br/>ad: app-open (CẦN XÁC MINH)"] -->|rc_premium_splash_return| S13
+  S04 -->|Next · có ad| S05["05 Intro 1<br/>ad: native_onboard_1"] --> S06["06 Intro 2"] --> S07["07 Native full<br/>ad: native_onboard_fullscr"] --> S08["08 Intro 3<br/>ad: native_onboard_3"]
+  S04 -->|Next · không ad / premium| S09["09–11 Intro 1–3 NoAds<br/>CTA dưới cùng"]
+  S08 --> S12["12 Rate page (MỚI)<br/>CTA → In-App Review API"]
+  S09 --> S12
+  S12 --> S13["13–14 Paywall<br/>rc_premium_onboarding_first"] -->|X| S15["15 Notification permission"] --> S17
+  S17["17 Home<br/>ad: native_home_slider/list · banner collapsible"] -->|banner| S18["18 Banner expanded"]
+  S17 --> S19["19–21 Search<br/>ad: native_search"] -->|BACK| IA1["inter_app → Rate"]
+  S17 --> S22["22 Trending see all"] -->|chip AD| S23["23–24 Unlock<br/>ad: reward_app"]
+  S17 -->|＋ Create| S25["25 Photo preview<br/>ad: inter_app"] --> S26["26–29 Remove bg · Face crop<br/>ad: native_remove_background"]
+  S26 --> S30["30–36 Editor · Layers · Exit<br/>ad: native_sticker_editor"]
+  S30 -->|Save| S37["37 Reward save<br/>ad: reward_app"] --> S38["38 Preview<br/>ad: native_sticker_created_preview"]
+  S38 -->|Save to pack| S39["39–40 Rate · Feedback"] --> S41["41–43 Save sheet · New pack<br/>ad: native_save_collection"]
+  S41 --> S44["44–49 Pack detail · menu · rename · delete · need 3<br/>ad: native_sticker_pack_detail"]
+  S44 -->|Add to WhatsApp| S50["50–52 WA guide · preparing · toast"]
+  S17 -->|Studio tab| S53["53–57 Studio · Recent · Favorites · Drafts<br/>ad: native_my_studio, inter_app"]
+  S17 -->|Settings| S58["58–59 Settings · Language<br/>ad: native_settings"]
+  S17 -.->|mất mạng| S60["60 Offline"]
+  S26 -.->|lỗi| S61["61 Oops"]
+  S58 -.-> S62["62 Uninstall"]
+  </script>
+  <div id="flowMmd" style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto"></div>
+  <h2>Luật quảng cáo theo luồng</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Loại</th><th>Khoá RC (app mẫu)</th><th>Màn</th><th>Luật</th></tr>
+    <tr><td>Banner</td><td><code>banner_splash</code></td><td>01</td><td>Banner dưới Splash</td></tr>
+    <tr><td>Interstitial</td><td><code>inter_start</code>, <code>inter_start_high</code></td><td>sau 01</td><td>Bung sau Splash</td></tr>
+    <tr><td>Interstitial</td><td><code>inter_app</code>, <code>inter_app_high</code></td><td>25, 41, tạo bộ, BACK từ 19, mở 56/57</td><td>Cách lần trước ≥ <code>distance_time_show_ads</code> = 24 giây</td></tr>
+    <tr><td>Rewarded</td><td><code>reward_app</code>, <code>reward_app_high</code></td><td>23–24, 37</td><td>Mở khoá mục có chip AD; lưu sticker</td></tr>
+    <tr><td>App open</td><td>CẦN XÁC MINH</td><td>16</td><td>Cold open lần 2+ và resume, rồi Paywall <code>rc_premium_splash_return</code> = true</td></tr>
+    <tr><td>Native</td><td>29 khoá <code>native_*</code></td><td>02–08, 17, 19, 26, 30, 38, 41, 44, 53, 58</td><td>Ghim đáy hoặc chèn list mỗi <code>native_list_interval</code> = 6 item; khuôn Intro không ad bỏ hết native</td></tr>
+    <tr><td>Banner collapsible</td><td>CẦN XÁC MINH</td><td>17–18, 44</td><td>Luôn dưới bottom nav</td></tr>
+    <tr><td>Paywall</td><td><code>rc_premium_onboarding_first</code> = true</td><td>13–14</td><td>Sau trang đánh giá; X hiện sau 3 giây đầu (artboard 14)</td></tr>
+  </table></div>
+</section>
+
+<section class="page" id="screens">
+  <h1>Màn hình &amp; UI events</h1>
+  <p class="lead">Mỗi màn: thiết kế chạy thật (bấm được) + bảng <b>mọi phần tử có liên kết</b> → event → kết quả. Quy ước tên: <code>&lt;screen&gt;_&lt;element&gt;_click</code>, mỗi màn có <code>&lt;screen&gt;_view</code>. Tên event là <b>Đề xuất</b> (app mẫu dùng tên riêng, xem <code>apps/sticker-maker-wastickers/02-evidence/pass04</code>).</p>
+  <div class="scr-idx" id="scrIdx"></div>
+  <div id="scrList"></div>
+</section>
+
+<section class="page" id="events">
+  <h1>Event catalog</h1>
+  <p class="lead" id="evCount"></p>
+  <h3>Params chung (gắn mọi event)</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Param</th><th>Kiểu</th><th>Ghi chú</th></tr>
+    <tr><td><code>screen</code></td><td>string</td><td>Mã artboard (01…62)</td></tr>
+    <tr><td><code>session_id</code></td><td>string</td><td>UUID mỗi phiên</td></tr>
+    <tr><td><code>is_first_open</code></td><td>bool</td><td>Chọn luồng onboarding / resume</td></tr>
+    <tr><td><code>is_premium</code></td><td>bool</td><td>Premium → khuôn Intro không ad, bỏ mọi ad</td></tr>
+    <tr><td><code>ad_key</code></td><td>string</td><td>Khoá RC của slot ad trên màn (nếu có)</td></tr>
+  </table></div>
+  <input class="filter" id="evFilter" placeholder="Lọc event, màn, hành động…">
+  <div class="tblwrap"><table id="evTable"></table></div>
+</section>
+
+<section class="page" id="ds">
+  <h1>Design System</h1>
+  <div id="dsHost"></div>
+  <h2>Tokens (JSON)</h2>
+  <div class="kv">{
+  "color": { "primary": "#0FA98A", "primaryDark": "#0B8A70", "primarySoft": "#E6F6F1",
+             "ink": "#101828", "muted": "#667085", "surface": "#FFFFFF", "line": "#D0EEE4",
+             "adLabel": "#FDB022", "error": "#D92D20" },
+  "font": { "family": "SF Pro Display", "fallback": "Inter" },
+  "radius": { "button": "pill", "card": 16, "tile": 18, "sheet": 20 },
+  "space": [4, 8, 12, 16, 20, 24, 32], "screenMargin": 16,
+  "rules": { "homeBanner": "below bottom nav", "introNoAds": "bottom CTA pill", "language": "System language first, round flags" }
+}</div>
+</section>
+
+<section class="page" id="ads">
+  <h1>Ads</h1>
+  <div id="adsHost"></div>
+</section>
+
+<section class="page" id="dev">
+  <h1>Dev handoff</h1>
+  <h2>Kiến trúc — Đề xuất (từ app mẫu)</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Lớp</th><th>Đề xuất</th><th>Căn cứ</th></tr>
+    <tr><td>Activity</td><td><code>FirstOpenActivity</code> (Splash → Paywall) · <code>MainActivity</code> · <code>PremiumActivity</code></td><td>Manifest app mẫu</td></tr>
+    <tr><td>WhatsApp</td><td><code>WhatsAppStickerContentProvider</code> + intent thêm bộ; bộ &lt; 3 sticker chặn gửi</td><td>Manifest + crawl app mẫu</td></tr>
+    <tr><td>DB</td><td>Room 4 bảng <code>studio_*</code> (DDL dưới)</td><td>Local data app mẫu</td></tr>
+    <tr><td>Ads</td><td>AdMob; mọi vị trí bật/tắt qua Remote Config, giữ nguyên tên khoá</td><td>RC production app mẫu</td></tr>
+    <tr><td>Billing</td><td>Play Billing, giá đọc lúc chạy; đáy Paywall mô tả gói tự gia hạn</td><td>App mẫu: tuần 78.000đ · tháng 209.000đ (Play VN)</td></tr>
+    <tr><td>Review</td><td>Google Play In-App Review API (<code>ReviewManager</code>) ở trang 13</td><td>Mới — clone-delta</td></tr>
+  </table></div>
+  <h2>DDL (Room, từ app mẫu)</h2>
+  <div class="kv">CREATE TABLE IF NOT EXISTS `studio_collections` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, `updatedLabel` TEXT NOT NULL, `exportStatus` TEXT NOT NULL, `thumbnailUri` TEXT, `backgroundColor` INTEGER NOT NULL, PRIMARY KEY(`id`));
+
+CREATE TABLE IF NOT EXISTS `studio_stickers` (`id` TEXT NOT NULL, `collectionId` TEXT NOT NULL, `name` TEXT NOT NULL, `preview` TEXT NOT NULL, `backgroundColor` INTEGER NOT NULL, `imageUri` TEXT, `isFavorite` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`collectionId`) REFERENCES `studio_collections`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE);
+
+CREATE TABLE IF NOT EXISTS `studio_recent_stickers` (`stickerId` TEXT NOT NULL, `collectionId` TEXT NOT NULL, `usedAt` INTEGER NOT NULL, PRIMARY KEY(`stickerId`), FOREIGN KEY(`stickerId`) REFERENCES `studio_stickers`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE);
+
+CREATE TABLE IF NOT EXISTS `studio_drafts` (`id` TEXT NOT NULL, `sourceType` TEXT NOT NULL, `sourceId` TEXT, `name` TEXT NOT NULL, `preview` TEXT NOT NULL, `backgroundColor` INTEGER NOT NULL, `serializedCanvas` TEXT NOT NULL, `thumbnailUri` TEXT, `updatedAt` INTEGER NOT NULL, `status` TEXT NOT NULL, PRIMARY KEY(`id`));</div>
+  <h2>API (theo app mẫu)</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Endpoint</th><th>Dùng ở</th></tr>
+    <tr><td><code>api/v1/categories</code></td><td>18 Home — danh mục</td></tr>
+    <tr><td><code>api/v1/sticker-packs</code></td><td>18, 23, 45 — bộ sticker</td></tr>
+    <tr><td><code>api/v1/stickers</code></td><td>20–22 Search, 33 Editor · Sticker</td></tr>
+    <tr><td><code>api/v1/decorations</code></td><td>31–35 Editor — nền, viền, chữ</td></tr>
+    <tr><td><code>api/v1/public/videos/short</code></td><td>CẦN XÁC MINH — chưa thấy màn dùng khi crawl</td></tr>
+  </table></div>
+  <h2>Trạng thái mỗi màn phải có</h2>
+  <div class="tblwrap"><table>
+    <tr><th>State</th><th>Màn</th><th>Thiết kế</th></tr>
+    <tr><td>Loading</td><td>04, 05, 25, 27, 52</td><td>Màn tải ad, scrim áp dụng ngôn ngữ, tải reward, tách nền, chuẩn bị bộ</td></tr>
+    <tr><td>Empty</td><td>22, 55</td><td>Search không kết quả, Studio trống</td></tr>
+    <tr><td>Validate</td><td>44, 50</td><td>Thiếu tên bộ, cần ít nhất 3 sticker</td></tr>
+    <tr><td>Error</td><td>30, 61, 62</td><td>Không thấy khuôn mặt, mất mạng (slot ad thu gọn), lỗi chung</td></tr>
+    <tr><td>Process death</td><td>31–37</td><td>Canvas lưu <code>studio_drafts.serializedCanvas</code>; dialog thoát editor (37)</td></tr>
+  </table></div>
+  <h2>CẦN XÁC MINH</h2>
+  <div class="note verify"><b>Cái gì:</b> khoá RC của app-open (17) và banner collapsible (18–19). <b>Vì sao:</b> RC app mẫu chỉ có <code>open_resume</code> chưa đối chiếu được với lần bung thật; banner collapsible không có khoá riêng. <b>Ai trả lời:</b> dev trace lại bằng runtime-probe hoặc PO đặt tên khoá mới.</div>
+  <div class="note verify"><b>Cái gì:</b> productId + giá các gói của app mình. <b>Vì sao:</b> giá app mẫu chỉ là tham chiếu, gói của mình chưa tạo. <b>Ai trả lời:</b> PO chốt trên Play Console.</div>
+  <div class="note verify"><b>Cái gì:</b> cờ RC bật/tắt trang đánh giá (13) và tần suất gọi In-App Review. <b>Vì sao:</b> màn mới, app mẫu không có; Google giới hạn quota hiển thị. <b>Ai trả lời:</b> PO đặt tên khoá + bật/tắt.</div>
+  <div class="note verify"><b>Cái gì:</b> điều kiện chọn khuôn Intro không ad (premium hay cờ RC tắt ad). <b>Vì sao:</b> quyết định thiết kế mới. <b>Ai trả lời:</b> PO.</div>
+  <div class="note verify"><b>Cái gì:</b> màn dùng <code>api/v1/public/videos/short</code>. <b>Vì sao:</b> endpoint có trong build app mẫu nhưng crawl chưa gặp. <b>Ai trả lời:</b> crawl lại app mẫu bản mới.</div>
+</section>
+</main>

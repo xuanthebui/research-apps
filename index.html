@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Engineering & Specification Portal</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Spec Theme Stylesheet -->
+  <link rel="stylesheet" href="assets/spec-theme.css">
+  <!-- Offline QR Code Generator for Company LAN -->
+  <script src="assets/qrcode.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       SPEC PORTAL BENTO & SPOTLIGHT THEME ENHANCEMENTS
+       ========================================================================== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-bg-void);
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent 70%),
+        radial-gradient(circle 600px at 90% 20%, rgba(6, 182, 212, 0.05), transparent),
+        radial-gradient(circle 800px at 10% 80%, rgba(139, 92, 246, 0.05), transparent);
+      background-attachment: fixed;
+    }
+
+    /* Sticky Glass Header */
+    header.portal-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--color-bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow);
+      color: #fff;
+    }
+    .brand-logo svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2.2;
+    }
+
+    .brand-info h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-info .app-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .ds-btn-link {
+      background: rgba(99, 102, 241, 0.12);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all var(--duration-fast);
+    }
+    .ds-btn-link:hover {
+      background: var(--accent-indigo);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .req-spec-btn {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all var(--duration-fast);
+    }
+    .req-spec-btn:hover {
+      background: var(--accent-emerald);
+      color: #022c22;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .lan-share-btn {
+      background: rgba(14, 165, 233, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all var(--duration-fast);
+    }
+    .lan-share-btn:hover {
+      background: #0284c7;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Hub Wrapper */
+    .board-hub-wrapper {
+      padding: 3.5rem 2rem 5rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* Hero Section */
+    .board-hero {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .board-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #818cf8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .board-hero-tag svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.2;
+    }
+
+    .board-hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .board-hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       INSTANT SEARCH & FILTER BAR
+       ========================================================================== */
+    .portal-search-bar {
+      background: var(--color-bg-surface-1);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-icon-pos {
+      position: absolute;
+      left: 1rem;
+      color: var(--text-subtle);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+    .search-icon-pos svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+    }
+
+    .search-input-main {
+      width: 100%;
+      background: var(--color-bg-surface-2);
+      border: 1px solid var(--border-default);
+      color: var(--text-main);
+      padding: 0.75rem 1rem 0.75rem 2.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+      transition: all var(--duration-fast);
+    }
+    .search-input-main:focus {
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    .kbd-tag {
+      position: absolute;
+      right: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      background: var(--color-bg-surface-1);
+      border: 1px solid var(--border-color);
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      color: var(--text-subtle);
+    }
+
+    .category-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .category-chips {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-chip {
+      background: var(--color-bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--duration-fast);
+    }
+    .cat-chip:hover {
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }
+    .cat-chip.active {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--accent-indigo);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .filter-count-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      opacity: 0.75;
+    }
+
+    .search-result-info {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    /* ==========================================================================
+       BENTO PRODUCT GRID & CARDS WITH SPOTLIGHT HOVER
+       ========================================================================== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.75rem;
+    }
+
+    /* Bento Card */
+    .product-card {
+      background: var(--color-bg-surface-1);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-md), var(--shadow-inset-top);
+      transition: transform var(--duration-fast) var(--ease-smooth), border-color var(--duration-fast);
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: var(--shadow-lg), 0 0 35px rgba(99, 102, 241, 0.22);
+    }
+
+    /* Spotlight Glow Layer */
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(99, 102, 241, 0.13),
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity var(--duration-normal);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Top Optical Accent Bar */
+    .product-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-accent, var(--accent-indigo)), transparent);
+      opacity: 0;
+      transition: opacity var(--duration-normal);
+    }
+    .product-card:hover::after {
+      opacity: 1;
+    }
+
+    .prod-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .prod-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--card-icon-bg, rgba(99, 102, 241, 0.12));
+      border: 1px solid var(--card-icon-border, rgba(99, 102, 241, 0.3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--card-accent, var(--accent-indigo));
+      box-shadow: var(--shadow-sm);
+    }
+    .prod-icon-box svg {
+      width: 28px;
+      height: 28px;
+      stroke-width: 1.75;
+    }
+
+    .status-pulse-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes pulse-ping {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .prod-card-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .prod-card-pkg {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: -6px;
+    }
+
+    .prod-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .prod-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .prod-open-btn {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--color-bg-surface-2);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all var(--duration-fast);
+      margin-top: 0.5rem;
+    }
+    .product-card:hover .prod-open-btn {
+      background: var(--card-accent, var(--accent-indigo));
+      border-color: var(--card-accent, var(--accent-indigo));
+      color: #fff;
+    }
+    .product-card:hover .prod-open-btn svg {
+      transform: translateX(4px);
+    }
+    .prod-open-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.2;
+      transition: transform var(--duration-fast);
+    }
+
+    /* Add Card */
+    .product-card.add-card {
+      border: 2px dashed var(--border-default);
+      background: rgba(15, 23, 42, 0.45);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    .product-card.add-card:hover {
+      border-color: var(--accent-indigo);
+      background: rgba(99, 102, 241, 0.06);
+      transform: translateY(-3px);
+    }
+    .icon-box-add {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg-surface-2);
+      border: 2px dashed var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-subtle);
+      transition: all var(--duration-fast);
+    }
+    .product-card.add-card:hover .icon-box-add {
+      border-color: var(--accent-indigo);
+      color: var(--accent-indigo);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
+    }
+
+    /* ==========================================================================
+       BOARD STATS TILES
+       ========================================================================== */
+    .board-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .stat-bento-tile {
+      background: var(--color-bg-surface-1);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: var(--shadow-sm), var(--shadow-inset-top);
+      transition: transform var(--duration-fast);
+    }
+    .stat-bento-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-highlight);
+    }
+
+    .stat-tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg-surface-2);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--stat-color, var(--accent-indigo));
+    }
+    .stat-tile-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.8;
+    }
+
+    .stat-tile-content {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-number {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+    .stat-name {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       REGISTER NEW PRODUCT MODAL (HIGH-END UI-UX-PRO-MAX GLASSMORPHISM)
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(30, 41, 59, 0.45) 0%, rgba(3, 7, 18, 0.88) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: linear-gradient(175deg, rgba(17, 24, 39, 0.96) 0%, rgba(9, 14, 26, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.25rem 2.4rem;
+      box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 24px 64px -12px rgba(0, 0, 0, 0.85),
+        0 0 80px -20px rgba(99, 102, 241, 0.28);
+      position: relative;
+      animation: modal-card-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modal-card-pop {
+      from { opacity: 0; transform: scale(0.94) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Ambient glow at top edge */
+    .modal-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 15%; right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.8), rgba(217, 70, 239, 0.8), transparent);
+      pointer-events: none;
+    }
+
+    /* Custom smooth scrollbar */
+    .modal-card::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-card::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-card::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+    .modal-card::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-close:hover {
+      color: #ffffff;
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.4);
+      transform: rotate(90deg);
+    }
+    .modal-close svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .modal-title-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a5b4fc;
+      box-shadow: 0 0 24px rgba(99, 102, 241, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+    .modal-title-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2.2;
+    }
+
+    .modal-title-meta {
+      flex: 1;
+      min-width: 0;
+      padding-right: 2.2rem;
+    }
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .modal-title-row h3 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      margin: 0;
+    }
+
+    .badge-discord-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      color: #c7d2fe;
+    }
+    .badge-discord-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .modal-subtitle {
+      font-size: 0.83rem;
+      color: #94a3b8;
+      margin-top: 0.35rem;
+      line-height: 1.5;
+    }
+    .modal-subtitle code {
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.12);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .reg-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .reg-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    @media (max-width: 620px) {
+      .modal-card { padding: 1.6rem 1.3rem; border-radius: 20px; }
+      .reg-grid-2 { grid-template-columns: 1fr; gap: 0.9rem; }
+      .modal-title-meta { padding-right: 1.5rem; }
+    }
+
+    .reg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .reg-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .reg-field-icon {
+      color: #818cf8;
+      display: inline-flex;
+      align-items: center;
+    }
+    .reg-field-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+    .reg-field label .req {
+      color: #f43f5e;
+      font-weight: 800;
+    }
+    .reg-field .hint {
+      font-size: 0.74rem;
+      color: #64748b;
+      font-weight: 400;
+      margin-left: 0.2rem;
+    }
+
+    .reg-field input, .reg-field textarea {
+      width: 100%;
+      background: rgba(8, 12, 22, 0.75);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 0.78rem 1rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+    .reg-field textarea {
+      min-height: 88px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .reg-field input:focus, .reg-field textarea:focus {
+      outline: none;
+      background: rgba(12, 17, 30, 0.95);
+      border-color: #6366f1;
+      box-shadow: 
+        0 0 0 3.5px rgba(99, 102, 241, 0.24),
+        0 4px 16px rgba(99, 102, 241, 0.15),
+        inset 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .reg-field input::placeholder, .reg-field textarea::placeholder {
+      color: #475569;
+    }
+
+    /* Section: Nội dung cần define */
+    .reg-scope-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .reg-scope-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .reg-scope-sub {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    .reg-scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 580px) {
+      .reg-scope-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+    }
+
+    .reg-check {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+    }
+    .reg-check:hover {
+      background: rgba(22, 32, 56, 0.7);
+      border-color: rgba(129, 140, 248, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.4);
+    }
+    .reg-check:has(input:checked) {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(147, 51, 234, 0.1) 100%);
+      border-color: rgba(129, 140, 248, 0.65);
+      box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Custom Checkbox visual */
+    .reg-check input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .reg-check-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: rgba(8, 12, 22, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      color: transparent;
+    }
+    .reg-check:hover .reg-check-indicator {
+      border-color: rgba(129, 140, 248, 0.6);
+    }
+    .reg-check:has(input:checked) .reg-check-indicator {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+      transform: scale(1.05);
+    }
+    .reg-check-indicator svg {
+      width: 13px;
+      height: 13px;
+      stroke-width: 3;
+    }
+
+    .reg-check .rc-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1;
+    }
+    .reg-check .rc-header {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .reg-check .rc-badge {
+      font-size: 0.68rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .reg-check:has(input:checked) .rc-badge {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+    }
+    .reg-check .rc-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: -0.01em;
+    }
+    .reg-check:has(input:checked) .rc-name {
+      color: #ffffff;
+    }
+    .reg-check .rc-desc {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .reg-check:has(input:checked) .rc-desc {
+      color: #cbd5e1;
+    }
+
+    /* Submit & Status */
+    .reg-submit {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #c026d3 100%);
+      color: #ffffff;
+      border: none;
+      padding: 0.98rem 1.4rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 
+        0 4px 20px rgba(99, 102, 241, 0.45),
+        0 1px 2px rgba(255, 255, 255, 0.2) inset;
+      margin-top: 0.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .reg-submit::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transition: left 0.6s ease;
+    }
+    .reg-submit:hover::before {
+      left: 100%;
+    }
+    .reg-submit:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 30px rgba(99, 102, 241, 0.55),
+        0 0 16px rgba(192, 38, 211, 0.35);
+    }
+    .reg-submit:active {
+      transform: translateY(0);
+    }
+    .reg-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+      transform: none;
+      box-shadow: none;
+    }
+    .reg-submit svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.2;
+    }
+
+    .reg-status {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 1.2rem;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      display: none;
+      padding: 0.75rem 1rem;
+    }
+    .reg-status.ok {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+    }
+    .reg-status.err {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: #fb7185;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.15);
+    }
+
+    .reg-note {
+      font-size: 0.75rem;
+      color: #64748b;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 0.95rem;
+    }
+    .reg-note svg {
+      width: 14px;
+      height: 14px;
+      color: #818cf8;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer.portal-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2.2rem;
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 0.85rem;
+      background: var(--color-bg-void);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY GLASS HEADER
+       ======================================================================== -->
+  <header class="portal-header">
+    <a href="index.html" class="brand-group">
+      <div class="brand-logo">
+        <!-- Phosphor Spark SVG Icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1>Product Specification Portal</h1>
+        <div class="app-meta">
+          <span>Multi-App Engineering Hub</span>
+          <span class="badge-pill badge-emerald" id="activeAppsBadge">0 Apps</span>
+        </div>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <!-- LAN Share Button for Internal Company Network -->
+      <button class="lan-share-btn" onclick="openLanModal()" title="Mở link và mã QR mạng nội bộ cho đồng nghiệp và điện thoại">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+          <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+          <line x1="12" y1="20" x2="12.01" y2="20"></line>
+        </svg>
+        <span>Mạng Nội Bộ / QR</span>
+      </button>
+
+      <!-- Index Specs Link -->
+      <a href="research-index.html" class="ds-btn-link" title="Xem bảng tổng hợp danh mục dạng bảng">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line>
+          <line x1="3" y1="12" x2="3.01" y2="12"></line>
+          <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        <span>Bảng Tổng Hợp</span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN LANDING HUB & BENTO SELECTION BOARD
+       ======================================================================== -->
+  <div class="board-hub-wrapper">
+    
+    <!-- Hero Banner -->
+    <div class="board-hero">
+      <div class="board-hero-tag">
+        <!-- Rocket SVG -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+          <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+          <path d="M12 9v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+        </svg>
+        <span>Master Engineering & Architecture Portal</span>
+      </div>
+      <h2 class="board-hero-title">Chọn Ứng Dụng Để Khám Phá Đặc Tả</h2>
+      <p class="board-hero-desc">
+        Truy cập tài liệu đặc tả nghiệp vụ (PO), bản vẽ kiến trúc mã nguồn (DEV) và bộ kịch bản kiểm thử nghiệm thu (QA) dựng ngược 100% từ bản build sản xuất.
+      </p>
+    </div>
+
+    <!-- Instant Search & Category Filter Bar -->
+    <div class="portal-search-bar">
+      <div class="search-input-box">
+        <div class="search-icon-pos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <input type="text" id="portalSearchInput" class="search-input-main" 
+               placeholder="Tìm kiếm ứng dụng theo tên, package name, hoặc công nghệ (Room, MLKit, AR, MMKV)..." 
+               oninput="filterApps()">
+        <span class="kbd-tag">Ctrl K</span>
+      </div>
+
+      <div class="category-filter-row">
+        <div class="category-chips">
+          <button class="cat-chip active" data-filter="all" onclick="selectCategory('all', this)">
+            <span>App mẫu (research)</span>
+            <span class="filter-count-badge" id="countAll">0</span>
+          </button>
+          <button class="cat-chip" data-filter="clone" onclick="selectCategory('clone', this)">
+            <span>Apps clone</span>
+            <span class="filter-count-badge" id="countClone">0</span>
+          </button>
+        </div>
+        <div id="searchResultsCount" class="search-result-info">
+          Đang hiển thị <strong>5 / 5</strong> ứng dụng
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimalist Bento Cards Grid -->
+    <div class="product-grid" id="productGrid">
+      <div class="product-card add-card" id="emptyState">
+        <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-main);">Chưa có app nào</div>
+        <p style="font-size: 0.84rem; color: var(--text-subtle); max-width: 320px; line-height: 1.5;">
+          Chạy <code>/research-apps:apk-research</code> trong Claude Code. Mỗi app research xong nằm ở <code>apps/&lt;tên-app&gt;/</code> và tự hiện ở đây (cần mở qua <code>python3 server.py</code>).
+        </p>
+      </div>
+    </div>
+
+    <!-- Board Stats Tiles (Bento Style) -->
+    <div class="board-stats-grid">
+      <div class="stat-bento-tile" style="--stat-color: #34d399;">
+        <div class="stat-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <div class="stat-tile-content">
+          <div class="stat-number" id="activeAppsStat">0</div>
+          <div class="stat-name">Sản phẩm Active</div>
+        </div>
+      </div>
+
+      <div class="stat-bento-tile" style="--stat-color: #818cf8;">
+        <div class="stat-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <div class="stat-tile-content">
+          <div class="stat-number" id="evidenceStat">0</div>
+          <div class="stat-name">Có Evidence Pack</div>
+        </div>
+      </div>
+
+      <div class="stat-bento-tile" style="--stat-color: #22d3ee;">
+        <div class="stat-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+        </div>
+        <div class="stat-tile-content">
+          <div class="stat-number" id="briefStat">0</div>
+          <div class="stat-name">Có Research Brief</div>
+        </div>
+      </div>
+
+      <div class="stat-bento-tile" style="--stat-color: #c084fc;">
+        <div class="stat-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div class="stat-tile-content">
+          <div class="stat-number">3 Roles</div>
+          <div class="stat-name">PO • DEV • TESTER</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================================
+       LAN / INTRANET SHARE MODAL (INTERNAL COMPANY NETWORK)
+       ======================================================================== -->
+  <div id="lanModal" class="modal-overlay" onclick="closeLanModal(event)">
+    <div class="modal-card" style="max-width: 620px;" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeLanModal()" title="Đóng modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-title-icon" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(99, 102, 241, 0.2)); border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+          </svg>
+        </div>
+        <div class="modal-title-meta">
+          <div class="modal-title-row">
+            <h3>Chia Sẻ Mạng Nội Bộ (Company Intranet)</h3>
+            <span class="badge-pill badge-cyan" id="lanServerStatusBadge">● Đang chạy nội bộ</span>
+          </div>
+          <p class="modal-subtitle">
+            Dành cho đồng nghiệp và thiết bị trong cùng mạng Wi-Fi / LAN công ty truy cập trực tiếp.
+          </p>
+        </div>
+      </div>
+
+      <div class="lan-modal-body" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <!-- URL Copy Section -->
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1rem 1.25rem;">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between;">
+            <span>Link truy cập mạng nội bộ:</span>
+            <span style="font-size: 0.75rem; color: #38bdf8;" id="lanHostName">Host: Đang kiểm tra...</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <input type="text" id="lanUrlInput" readonly style="flex: 1; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.12); color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; font-weight: 600; padding: 0.6rem 0.85rem; border-radius: 8px; outline: none;" value="Đang tải...">
+            <button id="copyLanBtn" onclick="copyLanUrl()" style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1rem; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: transform 0.15s; white-space: nowrap;">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copyLanBtnText">Sao chép</span>
+            </button>
+          </div>
+          <!-- Additional IPs if any -->
+          <div id="additionalLanUrls" style="margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-muted); display: none;"></div>
+        </div>
+
+        <!-- QR Code Section -->
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: #f1f5f9; display: flex; align-items: center; gap: 0.5rem;">
+            <span>📱 Quét mã bằng camera điện thoại để mở ngay</span>
+          </div>
+          <div id="qrcodeBox" style="background: #ffffff; padding: 12px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; min-width: 170px; min-height: 170px;">
+            <div id="qrcodeCanvas"></div>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin: 0; max-width: 420px; line-height: 1.5;">
+            Điện thoại test của PO / Tester chỉ cần kết nối cùng Wi-Fi công ty là quét camera mở được ngay mà không cần gõ IP thủ công.
+          </p>
+        </div>
+
+        <!-- Team Guidance Tips -->
+        <div style="border-left: 3px solid #38bdf8; background: rgba(14, 165, 233, 0.06); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.55;">
+          <strong style="color: #38bdf8;">Lưu ý kết nối:</strong>
+          <ul style="margin: 0.35rem 0 0 1.2rem; padding: 0;">
+            <li>Máy khác trong công ty mở trình duyệt và dán link trên.</li>
+            <li>Nếu đồng nghiệp không truy cập được, kiểm tra Windows Firewall trên máy chủ (chạy <code>allow_firewall.bat</code> với quyền Admin).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="portal-footer">
+    <p>Product Engineering & Specification Portal • Built with Senior PO, Tech Lead & QA Standards • Designed with ui-ux-pro-max</p>
+  </footer>
+
+  <!-- ========================================================================
+       SPOTLIGHT, FILTER & APP LIST
+       ======================================================================== -->
+  <script>
+    // 1. Spotlight Cursor Hover Tracker
+    document.addEventListener('mousemove', function(e) {
+      document.querySelectorAll('.product-card').forEach(function(card) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', x + 'px');
+        card.style.setProperty('--mouse-y', y + 'px');
+      });
+    });
+
+    // 2. Instant Search & Category Filter
+    let currentCategory = 'all';
+
+    function selectCategory(cat, btn) {
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = cat;
+      filterApps();
+    }
+
+    function filterApps() {
+      const q = (document.getElementById('portalSearchInput').value || '').toLowerCase().trim();
+      const items = document.querySelectorAll('.app-card-item');
+      let visibleCount = 0;
+
+      items.forEach(function(card) {
+        const cardCat = card.getAttribute('data-category');
+        const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+        const title = (card.querySelector('.prod-card-title')?.textContent || '').toLowerCase();
+        const pkg = (card.querySelector('.prod-card-pkg')?.textContent || '').toLowerCase();
+        const desc = (card.querySelector('.prod-card-desc')?.textContent || '').toLowerCase();
+
+        const matchCat = currentCategory === 'all' ? cardCat !== 'clone' : cardCat === currentCategory;
+        const matchQuery = !q || title.includes(q) || pkg.includes(q) || desc.includes(q) || keywords.includes(q);
+
+        if (matchCat && matchQuery) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      const info = document.getElementById('searchResultsCount');
+      if (info) {
+        const total = [...items].filter(c => (c.getAttribute('data-category') === 'clone') === (currentCategory === 'clone')).length;
+        info.innerHTML = `Đang hiển thị <strong>${visibleCount} / ${total}</strong> ứng dụng`;
+      }
+    }
+
+
+    // Shortcut Ctrl+K
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const input = document.getElementById('portalSearchInput');
+        if (input) input.focus();
+      }
+    });
+
+    // 3. Escape đóng modal LAN
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const lanModal = document.getElementById('lanModal');
+        if (lanModal && lanModal.classList.contains('active')) {
+          lanModal.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      }
+    });
+
+    // 4. Danh sách app: đọc từ /api/apps (server.py quét thư mục apps/)
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    async function loadApps() {
+      let apps = [];
+      try {
+        const res = await fetch('/api/apps');
+        if (res.ok) apps = await res.json();
+      } catch (e) { /* mở bằng file:// → không có API */ }
+      const grid = document.getElementById('productGrid');
+      if (apps.length) {
+        const empty = document.getElementById('emptyState');
+        if (empty) empty.remove();
+      }
+      apps.forEach(function (a) {
+        const isClone = /clone/i.test(a.id);
+        const href = a.spec_url || (a.has_brief ? 'apps/' + a.id + '/04-brief/research-brief.md'
+                   : a.has_evidence ? 'apps/' + a.id + '/02-evidence/evidence-pack.md' : 'apps/' + a.id + '/');
+        const tags = [a.has_evidence && 'Evidence', a.has_brief && 'Brief', a.has_spec && 'Spec', a.has_redesign && 'Redesign']
+          .filter(Boolean).map(t => '<span class="badge-pill badge-indigo">' + t + '</span>').join('');
+        const el = document.createElement('a');
+        el.href = href;
+        el.className = 'product-card app-card-item';
+        el.setAttribute('data-category', isClone ? 'clone' : 'research');
+        el.setAttribute('data-keywords', (a.id + ' ' + a.name + ' ' + a.package).toLowerCase());
+        el.innerHTML = '<div class="prod-card-title">' + esc(a.name) + '</div>'
+          + '<div class="prod-card-pkg">' + esc(a.package) + '</div>'
+          + '<p class="prod-card-desc">apps/' + esc(a.id) + '/</p>'
+          + '<div class="prod-card-tags">' + tags + '</div>'
+          + '<div class="prod-open-btn"><span>Mở</span></div>';
+        grid.appendChild(el);
+      });
+      const n = c => apps.filter(a => (/clone/i.test(a.id) ? 'clone' : 'research') === c).length;
+      document.getElementById('countAll').textContent = n('research');
+      document.getElementById('countClone').textContent = n('clone');
+      document.getElementById('activeAppsBadge').textContent = apps.length + ' Apps';
+      document.getElementById('activeAppsStat').textContent = apps.length;
+      document.getElementById('evidenceStat').textContent = apps.filter(a => a.has_evidence).length;
+      document.getElementById('briefStat').textContent = apps.filter(a => a.has_brief).length;
+      filterApps();
+    }
+
+    // 5. LAN Share Modal & Dynamic Stats Management
+    let lanLoaded = false;
+    async function loadLanInfo() {
+      try {
+        const res = await fetch('/api/network');
+        if (res.ok) {
+          const data = await res.json();
+          const hostEl = document.getElementById('lanHostName');
+          if (hostEl) hostEl.textContent = 'Host: ' + data.hostname + ' (Port ' + data.port + ')';
+          if (data.lan_urls && data.lan_urls.length > 0) {
+            const primaryUrl = data.lan_urls[0];
+            const input = document.getElementById('lanUrlInput');
+            if (input) input.value = primaryUrl;
+            renderQrCode(primaryUrl);
+
+            if (data.lan_urls.length > 1) {
+              const addEl = document.getElementById('additionalLanUrls');
+              if (addEl) {
+                addEl.style.display = 'block';
+                addEl.innerHTML = 'IP phụ: ' + data.lan_urls.slice(1).map(u => `<a href="${u}" target="_blank" style="color: #38bdf8; text-decoration: underline; margin-left: 6px;">${u}</a>`).join(', ');
+              }
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback khi chạy file://
+        const fallbackUrl = window.location.origin.startsWith('http') ? window.location.href : window.location.href;
+        const input = document.getElementById('lanUrlInput');
+        if (input) input.value = fallbackUrl;
+        renderQrCode(fallbackUrl);
+      }
+    }
+
+    function renderQrCode(url) {
+      const box = document.getElementById('qrcodeCanvas');
+      if (!box) return;
+      box.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(box, {
+          text: url,
+          width: 154,
+          height: 154,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    function openLanModal() {
+      const modal = document.getElementById('lanModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        if (!lanLoaded) {
+          loadLanInfo();
+          lanLoaded = true;
+        }
+      }
+    }
+
+    function closeLanModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('lanModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function copyLanUrl() {
+      const input = document.getElementById('lanUrlInput');
+      if (!input) return;
+      input.select();
+      navigator.clipboard.writeText(input.value).then(() => {
+        const btnText = document.getElementById('copyLanBtnText');
+        if (btnText) {
+          const old = btnText.textContent;
+          btnText.textContent = '✓ Đã chép!';
+          setTimeout(() => { btnText.textContent = old; }, 2000);
+        }
+      }).catch(() => {
+        document.execCommand('copy');
+      });
+    }
+
+    // Auto initialize counters and preload LAN info
+    document.addEventListener('DOMContentLoaded', function() {
+      loadApps();
+      loadLanInfo();
+    });
+  </script>
+</body>
+</html>

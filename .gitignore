@@ -1,0 +1,44 @@
+# ───────────────────────────────────────────────────────────────
+# Chính sách: repo này CHỈ chứa bộ toolkit (rules · skills · plugin ·
+# server · knowledge · templates). Dữ liệu research nằm LOCAL, không push.
+# ───────────────────────────────────────────────────────────────
+
+# Toàn bộ dữ liệu research của từng app — không push lên git.
+# Chứa APK gốc, evidence pack, screenshot, log runtime (token, ad-unit ID thật),
+# và spec chưa duyệt. Chia sẻ bằng server nội bộ hoặc zip hosting, không qua git.
+apps/
+comparisons/
+dist/
+
+# Thư mục làm việc tạm của phiên research
+.tmp/
+.tmp-*/
+.scripts/
+.tools/
+scratch/
+
+# Bytecode & Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Binary nặng của apk-research (~150MB, vượt hạn mức 100MB/file của GitHub)
+# Tải lại bằng: python setup_tools.py
+.claude/skills/apk-research/tools/apktool.jar
+.claude/skills/apk-research/tools/jadx/
+tools/apktool.jar
+tools/jadx/
+*.jar
+*.zip
+
+# File runtime của server nội bộ
+.server.pid
+server.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# khoa API cuc bo - khong push
+.gemini-key
+.env

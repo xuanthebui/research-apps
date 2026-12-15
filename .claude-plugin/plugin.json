@@ -1,0 +1,20 @@
+{
+  "name": "research-apps",
+  "version": "2.0.0",
+  "description": "Bộ skill research app Android (IAA): APK → bằng chứng → khảo sát → brief → spec 4 view. Luật số 1: không bịa.",
+  "author": {
+    "name": "xuanthebui"
+  },
+  "homepage": "https://github.com/xuanthebui/research-apps",
+  "repository": "https://github.com/xuanthebui/research-apps",
+  "keywords": [
+    "apk",
+    "reverse-engineering",
+    "research",
+    "spec",
+    "android",
+    "iaa"
+  ],
+  "skills": "./.claude/skills/",
+  "commands": "./commands/"
+}

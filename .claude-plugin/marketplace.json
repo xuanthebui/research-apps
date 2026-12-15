@@ -1,0 +1,16 @@
+{
+  "name": "research-apps-marketplace",
+  "owner": {
+    "name": "xuanthebui"
+  },
+  "metadata": {
+    "description": "Bộ skill research app Android: APK → bằng chứng → brief → spec"
+  },
+  "plugins": [
+    {
+      "name": "research-apps",
+      "source": "./",
+      "description": "APK → evidence → survey → brief → spec 4 view. Gõ /research-apps:help để xem lệnh."
+    }
+  ]
+}

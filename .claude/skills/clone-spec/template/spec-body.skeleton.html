@@ -1,0 +1,162 @@
+<!--
+  SƯỜN BẮT BUỘC CỦA SPEC CLONE — khuôn gốc: Folio Redesign Spec.
+  Chép file này thành apps/<app>/03-design/spec-body.html:
+      python .claude/skills/clone-spec/template/build_clone_spec.py apps/<app> --init
+
+  LUẬT: build_clone_spec.py KIỂM TRA sườn này trước khi build. Thiếu một tab, một
+  anchor (id) hay một mục bắt buộc trong tab Dev handoff → build DỪNG, không ghi
+  index.html. Không được xoá tab, xoá id, đổi id, hay đổi thứ tự 8 tab.
+
+  Được phép: thêm <h2>/<h3>/bảng/ghi chú vào trong một tab; đổi mọi chữ tiếng Việt;
+  thêm tab mới SAU tab "dev" (thêm cả <button data-p="..."> lẫn <section id="...">).
+
+  Mọi chỗ <!-- FILL: ... --> là chỗ phải điền. Để nguyên chữ "FILL" trong file đã
+  build = spec chưa xong; build sẽ cảnh báo.
+-->
+<body>
+<header>
+  <div class="brand"><i><!-- FILL: 1 chữ cái làm logo -->X</i><!-- FILL: Tên app mình --> <small>clone-of: <!-- FILL: tên thư mục app mẫu -->&lt;app-mẫu&gt; · UI · flow · events · ads · dev · v1.0 · <!-- FILL: ngày -->YYYY-MM-DD</small></div>
+  <nav class="tabs" id="tabs">
+    <button data-p="overview" class="on">Tổng quan</button>
+    <button data-p="proto">Prototype</button>
+    <button data-p="flow">Flow</button>
+    <button data-p="screens">Màn hình &amp; Event</button>
+    <button data-p="events">Event catalog</button>
+    <button data-p="ds">Design System</button>
+    <button data-p="ads">Ads</button>
+    <button data-p="dev">Dev handoff</button>
+  </nav>
+</header>
+<main>
+
+<!-- ============ 1/8 · TỔNG QUAN — bắt buộc: #kpis + bảng clone-delta ============ -->
+<section class="page on" id="overview">
+  <h1><!-- FILL: Tên app mình --> — spec CLONE từ app mẫu</h1>
+  <p class="lead">Spec <b>CLONE</b> của app mình, clone từ research <code>apps/&lt;app-mẫu&gt;</code>.
+    <!-- FILL: giữ nguyên gì của app mẫu (nghiệp vụ, luồng, kịch bản ad), đổi gì (primary, ảnh, chữ), nguồn thiết kế + link canvas/Figma. -->
+  </p>
+  <div class="grid g4" id="kpis"></div>
+
+  <h2>Bảng khác biệt (clone-delta)</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Hạng mục</th><th>App mẫu</th><th>App mình</th><th>Lý do</th></tr>
+    <!-- FILL: mỗi dòng = một khác biệt đã chốt trong 00-input/clone-delta.md. KHÔNG tự sáng tác khác biệt. -->
+    <tr><td>Phần còn lại</td><td colspan="2">Giống hệt app mẫu</td><td>Mặc định clone</td></tr>
+  </table></div>
+
+  <div class="note">⚖️ Chữ trong thiết kế là copy mới (tiếng Anh), không chép chuỗi/icon/ảnh của app mẫu. Vị trí ad ghi bằng <i>tên khoá Remote Config</i>; không có ad-unit ID.</div>
+</section>
+
+<!-- ============ 2/8 · PROTOTYPE — bắt buộc: #protoList #pBack #pRestart #pReplay #protoPhone #protoInfo ============ -->
+<section class="page" id="proto">
+  <h1>Prototype</h1>
+  <p class="lead">Bấm trực tiếp như app thật: nút, tab, link giữa các màn đều chạy. Chọn màn bất kỳ ở danh sách bên trái. Nút <code>⛶ Full screen</code> hoặc mở <code>index.html#run</code> để chạy toàn màn hình.</p>
+  <div class="proto">
+    <div class="proto-list" id="protoList"></div>
+    <div>
+      <div class="proto-bar"><button id="pBack">← Back</button><button id="pRestart">⟲ Từ Splash</button><button id="pReplay">▶ Chạy lại animation</button></div>
+      <div class="phone" id="protoPhone"></div>
+    </div>
+    <div class="card" id="protoInfo"></div>
+  </div>
+</section>
+
+<!-- ============ 3/8 · FLOW — bắt buộc: #flowSrc (Mermaid) + #flowMmd + bảng luật ad ============ -->
+<section class="page" id="flow">
+  <h1>Flow màn hình</h1>
+  <p class="lead">Mã màn khớp số artboard trên canvas (<code>03-design/frame-map.md</code>). Nhãn trên mũi tên = hành động; chú thích <code>ad:</code> = khoá Remote Config kế thừa từ app mẫu.</p>
+  <script type="text/plain" id="flowSrc">
+flowchart TD
+  S01["01 Splash"] -->|lần đầu| S02["02 Language"]
+  <!-- FILL: luồng thật, suy từ screen-flow của app mẫu đã áp clone-delta. Mỗi node ghi kèm ad: <khoá RC>. -->
+  </script>
+  <div id="flowMmd" style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto"></div>
+
+  <h2>Luật quảng cáo theo luồng</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Loại</th><th>Khoá RC (app mẫu)</th><th>Màn</th><th>Luật</th></tr>
+    <!-- FILL: mỗi loại ad (open · inter · native · banner · reward · paywall) một dòng, khoá RC trích NGUYÊN VĂN từ Remote Config production của app mẫu. Không có khoá → ghi CẦN XÁC MINH. -->
+  </table></div>
+</section>
+
+<!-- ============ 4/8 · MÀN HÌNH & EVENT — bắt buộc: #scrIdx + #scrList (JS tự dựng từ boards) ============ -->
+<section class="page" id="screens">
+  <h1>Màn hình &amp; UI events</h1>
+  <p class="lead">Mỗi màn: thiết kế chạy thật (bấm được) + bảng <b>mọi phần tử có liên kết</b> → event → kết quả. Quy ước: <code>&lt;screen&gt;_&lt;element&gt;_click</code>, mỗi màn có <code>&lt;screen&gt;_view</code>. <!-- FILL: tên event là Đề xuất hay lấy từ pass04 của app mẫu? --></p>
+  <div class="scr-idx" id="scrIdx"></div>
+  <div id="scrList"></div>
+</section>
+
+<!-- ============ 5/8 · EVENT CATALOG — bắt buộc: #evCount + #evFilter + table#evTable ============ -->
+<section class="page" id="events">
+  <h1>Event catalog</h1>
+  <p class="lead" id="evCount"></p>
+  <h3>Params chung (gắn mọi event)</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Param</th><th>Kiểu</th><th>Ghi chú</th></tr>
+    <tr><td><code>screen</code></td><td>string</td><td>Mã artboard</td></tr>
+    <tr><td><code>session_id</code></td><td>string</td><td>UUID mỗi phiên</td></tr>
+    <tr><td><code>is_first_open</code></td><td>bool</td><td>Chọn luồng onboarding / resume</td></tr>
+    <tr><td><code>is_premium</code></td><td>bool</td><td>Premium → bỏ mọi ad</td></tr>
+    <tr><td><code>ad_key</code></td><td>string</td><td>Khoá RC của slot ad trên màn (nếu có)</td></tr>
+    <!-- FILL: thêm param riêng của app mình nếu có -->
+  </table></div>
+  <input class="filter" id="evFilter" placeholder="Lọc event, màn, hành động…">
+  <div class="tblwrap"><table id="evTable"></table></div>
+</section>
+
+<!-- ============ 6/8 · DESIGN SYSTEM — bắt buộc: #dsHost + bảng token JSON ============ -->
+<section class="page" id="ds">
+  <h1>Design System</h1>
+  <div id="dsHost"></div>
+  <h2>Tokens (JSON)</h2>
+  <div class="kv">{
+  "color": { "primary": "<!-- FILL -->", "primaryDark": "", "primarySoft": "", "ink": "", "muted": "", "surface": "", "line": "" },
+  "font": { "family": "<!-- FILL: font app mẫu, đọc res/font -->", "fallback": "Inter" },
+  "radius": { "button": "pill", "card": 16 },
+  "space": [4, 8, 12, 16, 20, 24, 32], "screenMargin": 16,
+  "rules": { "homeBanner": "below bottom nav", "introNoAds": "bottom CTA pill", "language": "System language first, round flags" }
+}</div>
+</section>
+
+<!-- ============ 7/8 · ADS — bắt buộc: #adsHost (artboard Ad map do build script sinh từ spec.json) ============ -->
+<section class="page" id="ads">
+  <h1>Ads</h1>
+  <div id="adsHost"></div>
+  <!-- FILL (tuỳ chọn): ghi chú thêm về tần suất, distance_time_show_ads, premium tắt ad -->
+</section>
+
+<!-- ============ 8/8 · DEV HANDOFF — bắt buộc đủ 5 mục h2 dưới đây ============ -->
+<section class="page" id="dev">
+  <h1>Dev handoff</h1>
+
+  <h2>Kiến trúc — Đề xuất (từ app mẫu)</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Lớp</th><th>Đề xuất</th><th>Căn cứ</th></tr>
+    <!-- FILL: Activity · DB · Ads · Billing · Review… mỗi dòng ghi căn cứ (Manifest / RC / local data của app mẫu). -->
+  </table></div>
+
+  <h2>DDL</h2>
+  <div class="kv"><!-- FILL: CREATE TABLE … chạy được, lấy từ Room DDL của app mẫu (pass08 / local data). Không có DB → ghi "Không có DB local" + lý do. --></div>
+
+  <h2>API</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Endpoint</th><th>Dùng ở</th></tr>
+    <!-- FILL: endpoint thật (pass07 / runtime capture). Endpoint có trong build nhưng chưa thấy màn dùng → ghi CẦN XÁC MINH ở cột phải. -->
+  </table></div>
+
+  <h2>Trạng thái mỗi màn phải có</h2>
+  <div class="tblwrap"><table>
+    <tr><th>State</th><th>Màn</th><th>Thiết kế</th></tr>
+    <tr><td>Loading</td><td><!-- FILL --></td><td><!-- FILL --></td></tr>
+    <tr><td>Empty</td><td><!-- FILL --></td><td><!-- FILL --></td></tr>
+    <tr><td>Validate</td><td><!-- FILL --></td><td><!-- FILL --></td></tr>
+    <tr><td>Error</td><td><!-- FILL --></td><td><!-- FILL --></td></tr>
+    <tr><td>Process death</td><td><!-- FILL --></td><td><!-- FILL --></td></tr>
+  </table></div>
+
+  <h2>CẦN XÁC MINH</h2>
+  <!-- Bắt buộc ≥ 1 ô, mỗi ô đủ 3 phần. Đếm ra 0 nghĩa là chưa soi kỹ, không phải đã xong. -->
+  <div class="note verify"><b>Cái gì:</b> <!-- FILL --> <b>Vì sao:</b> <!-- FILL --> <b>Ai trả lời:</b> <!-- FILL --></div>
+</section>
+</main>

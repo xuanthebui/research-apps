@@ -1,0 +1,5 @@
+# Python dependencies for apk-research tools
+# Cai dat bang: pip install -r requirements.txt
+# De tai tiep apktool va jadx: python setup_tools.py
+
+openpyxl>=3.1.2

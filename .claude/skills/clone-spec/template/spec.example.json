@@ -1,0 +1,168 @@
+{
+  "title": "Sticker Maker Clone",
+  "key": "smc-tab",
+  "colors": {
+    "primary": "#0FA98A",
+    "soft": "#E6F6F1",
+    "dark": "#0B8A70"
+  },
+  "boards_dir": "03-design/boards",
+  "blobs": {
+    "fed84fde7411a6cc2c16541c8262561b": "03-design/boards/stickers/cat.svg",
+    "ae46447d9f10f7dc2764dcbe10ca2691": "03-design/boards/stickers/dog.svg",
+    "076c23252ede26b29efdd8d462116959": "03-design/boards/stickers/heart.svg",
+    "1de6c920aec9d76dc4b677201d4fe2a6": "03-design/boards/stickers/star.svg",
+    "249513e902ec46dbfdc72d87a4207f5f": "03-design/boards/stickers/avocado.svg",
+    "c227f8b86e59408a7f169a52382e629a": "03-design/boards/stickers/ghost.svg",
+    "8585899516f4947644842af9b521486f": "03-design/boards/stickers/cloud.svg",
+    "87b39b9169a40625e24bd5a4f093e362": "03-design/boards/stickers/yay.svg",
+    "bc92019861840e7690bf1789d5674f41": "03-design/boards/stickers/crown.svg",
+    "c7d043b42dbf3a50a86be9d842e1bdc4": "03-design/boards/stickers/girl.svg",
+    "dfa08b2983a0094b3823e1632efcdc29": "03-design/boards/stickers/flower.svg",
+    "a6db564c6dd008f957f5c9491e016234": "03-design/boards/stickers/donut.svg"
+  },
+  "kpis": [
+    [
+      4,
+      "tab điều hướng"
+    ],
+    [
+      1,
+      "màn MỚI so với app mẫu (trang đánh giá)"
+    ]
+  ],
+  "notes": {
+    "IntroRate": "MỚI so với app mẫu. Ảnh PNG intro-rate.png (Gemini). Bố cục chỉ có ảnh + tiêu đề về đánh giá + CTA dưới cùng; CTA gọi Google Play In-App Review API rồi sang Paywall. Không ad.",
+    "Paywall": "Ảnh hero PNG paywall-hero.png (Gemini). Đáy trang: Auto Renewable, Cancel Anytime + disclaimer gia hạn + Terms · Restore · Privacy. Giá lấy từ Play lúc chạy.",
+    "PaywallReady": "Như Paywall, nút X đã hiện. Đáy trang có mô tả gói tự gia hạn + Terms · Restore · Privacy.",
+    "Intro1": "Ảnh hero PNG intro-1.png (Gemini). Khuôn có ad: chấm trang trái + chữ Next phải; native medium sát đáy (native_onboard_1).",
+    "Intro3": "Ảnh hero PNG intro-3.png (Gemini). Khuôn có ad: native medium sát đáy (native_onboard_3).",
+    "Intro1NoAds": "Khuôn không ad (premium / tắt ad): chấm giữa + CTA pill dưới cùng.",
+    "IntroNativeFull": "Native full (native_onboard_fullscr) chen giữa trang 2 và 3, có nút đóng.",
+    "Language": "System language luôn là mục đầu tiên; các ngôn ngữ khác có icon cờ tròn thật (SVG flag-icons, MIT). loading khi mới vào màn Language = đang tải native ad, chưa chọn ngôn ngữ nào (chữ hiển thị vẫn là \"Loading languages…\"); Next → Intro.",
+    "Intro2": "Ảnh hero PNG (03-design/images/intro-2.png, tạo bằng Gemini nanobanana).",
+    "ResumeAd": "Welcome back: Lottie loop 03-design/lottie/welcome-back.json (2s, 200×200) trong lúc tải app-open ad. Dev phát bằng lottie-android, loop vô hạn."
+  },
+  "ads": [
+    [
+      "Banner",
+      "banner_splash",
+      "01 Splash",
+      "Banner dưới Splash"
+    ],
+    [
+      "Interstitial",
+      "inter_start(_high)",
+      "sau 01",
+      "Bung sau Splash, lần đầu và lần sau"
+    ],
+    [
+      "Native medium",
+      "native_language(_high)",
+      "02–04",
+      "Ghim đáy; 02 = loading ad ngay sau Splash (chưa chọn ngôn ngữ) → 03 danh sách → 04 đã chọn (đổi slot) → Next → Intro"
+    ],
+    [
+      "Native medium",
+      "native_onboard_1 / native_onboard_3",
+      "05, 08",
+      "Chỉ khuôn có ad; trang 2 không native"
+    ],
+    [
+      "Native full",
+      "native_onboard_fullscr",
+      "07",
+      "Giữa intro 2 và 3, có nút đóng"
+    ],
+    [
+      "Paywall",
+      "rc_premium_onboarding_first",
+      "13–14",
+      "Sau trang đánh giá (13), lần đầu"
+    ],
+    [
+      "App open",
+      "CẦN XÁC MINH",
+      "16",
+      "Cold open 2+ / resume, rồi Paywall rc_premium_splash_return"
+    ],
+    [
+      "Native",
+      "native_home_slider · native_home_list",
+      "17",
+      "Home; list chèn mỗi native_list_interval = 6 item"
+    ],
+    [
+      "Banner collapsible",
+      "CẦN XÁC MINH",
+      "17–18",
+      "Luôn dưới bottom nav; bung = artboard 19"
+    ],
+    [
+      "Native",
+      "native_search",
+      "19–21",
+      "BACK → inter_app → popup rate"
+    ],
+    [
+      "Native + Reward",
+      "native_bottom_sheet · reward_app(_high)",
+      "23–24",
+      "Sheet mở khoá mục có chip AD"
+    ],
+    [
+      "Interstitial",
+      "inter_app(_high)",
+      "25 · 41 · 55 · 57",
+      "Nhập ảnh · Lưu vào bộ · tạo bộ · mở Gần đây/Bản nháp"
+    ],
+    [
+      "Native",
+      "native_remove_background",
+      "26–29",
+      "Màn tách nền / cắt mặt"
+    ],
+    [
+      "Native",
+      "native_sticker_editor",
+      "30–34",
+      "Editor"
+    ],
+    [
+      "Reward",
+      "reward_app(_high)",
+      "37",
+      "Lưu sticker"
+    ],
+    [
+      "Native",
+      "native_sticker_created_preview",
+      "38",
+      "Sticker vừa tạo"
+    ],
+    [
+      "Native",
+      "native_save_collection",
+      "41–43",
+      "Sheet lưu vào bộ"
+    ],
+    [
+      "Native",
+      "native_sticker_pack_detail",
+      "44–46",
+      "Chi tiết bộ"
+    ],
+    [
+      "Native",
+      "native_my_studio",
+      "53–57",
+      "Studio"
+    ],
+    [
+      "Native + Banner",
+      "native_settings",
+      "58–59",
+      "Cài đặt"
+    ]
+  ]
+}

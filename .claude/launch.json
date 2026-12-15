@@ -1,0 +1,79 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portal",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "server.py",
+        "--no-browser"
+      ],
+      "port": 8899
+    },
+    {
+      "name": "redesign",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8912",
+        "--directory",
+        "apps/pdf-reader-editor/redesign"
+      ],
+      "port": 8912,
+      "autoPort": false
+    },
+    {
+      "name": "sticker",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8921",
+        "--directory",
+        "apps/sticker-maker-clone"
+      ],
+      "port": 8921,
+      "autoPort": false
+    },
+    {
+      "name": "pixel",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8931",
+        "--directory",
+        "apps/pixel-studio-clone"
+      ],
+      "port": 8931,
+      "autoPort": false
+    },
+    {
+      "name": "figma",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8951",
+        "--directory",
+        "apps/sticker-maker-clone/05-export/figma"
+      ],
+      "port": 8951,
+      "autoPort": false
+    },
+    {
+      "name": "lumio",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8932",
+        "--directory",
+        "apps/lumio-studio-clone"
+      ],
+      "port": 8932,
+      "autoPort": false
+    }
+  ]
+}
